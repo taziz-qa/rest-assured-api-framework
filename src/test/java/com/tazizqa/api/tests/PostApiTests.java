@@ -5,8 +5,9 @@ import com.tazizqa.api.services.PostService;
 import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import com.tazizqa.api.base.BaseTest;
 
-public class PostApiTests {
+public class PostApiTests extends BaseTest {
 
     @Test
     public void testGetSinglePost() {

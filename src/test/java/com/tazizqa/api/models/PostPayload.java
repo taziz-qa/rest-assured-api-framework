@@ -1,5 +1,8 @@
 package com.tazizqa.api.models;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class PostPayload {
     private Integer id;
     private String title;
