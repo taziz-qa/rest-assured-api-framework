@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="API Automation Suite">
+    <test name="Post API Tests">
+        <classes>
+            <class name="com.tazizqa.api.tests.PostApiTests"/>
+        </classes>
+    </test>
+</suite>
