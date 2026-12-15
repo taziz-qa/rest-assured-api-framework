@@ -31,4 +31,19 @@ public class PostApiTests extends BaseTest {
         Assert.assertEquals(responseBody.getBody(), requestBody.getBody());
         Assert.assertNotNull(responseBody.getId());
     }
+
+    @Test
+    public void testGetNonExistentPostReturns404() {
+        Response response = PostService.getPost(101);
+
+        Assert.assertEquals(response.statusCode(), 404);
+    }
+
+    @Test
+    public void testGetLastValidPostReturns200() {
+        Response response = PostService.getPost(100);
+
+        Assert.assertEquals(response.statusCode(), 200);
+        Assert.assertEquals(response.jsonPath().getInt("id"), 100);
+    }
 }
