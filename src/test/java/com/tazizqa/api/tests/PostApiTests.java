@@ -6,6 +6,7 @@ import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import com.tazizqa.api.base.BaseTest;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
 public class PostApiTests extends BaseTest {
 
@@ -45,5 +46,14 @@ public class PostApiTests extends BaseTest {
 
         Assert.assertEquals(response.statusCode(), 200);
         Assert.assertEquals(response.jsonPath().getInt("id"), 100);
+    }
+
+    @Test
+    public void testGetPostMatchesSchema() {
+        Response response = PostService.getPost(1);
+
+        response.then()
+                .statusCode(200)
+                .body(matchesJsonSchemaInClasspath("schemas/post-schema.json"));
     }
 }
