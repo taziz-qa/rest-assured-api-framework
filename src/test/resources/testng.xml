@@ -5,4 +5,9 @@
             <class name="com.tazizqa.api.tests.PostApiTests"/>
         </classes>
     </test>
+    <test name="User API Tests">
+        <classes>
+            <class name="com.tazizqa.api.tests.UserApiTests"/>
+        </classes>
+    </test>
 </suite>
