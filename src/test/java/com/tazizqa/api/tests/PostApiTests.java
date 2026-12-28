@@ -56,4 +56,25 @@ public class PostApiTests extends BaseTest {
                 .statusCode(200)
                 .body(matchesJsonSchemaInClasspath("schemas/post-schema.json"));
     }
+    @Test
+    public void testUpdatePost() {
+        PostPayload requestBody = new PostPayload("Updated title", "Updated body", 1);
+        requestBody.setId(1);
+
+        Response response = PostService.updatePost(1, requestBody);
+
+        Assert.assertEquals(response.statusCode(), 200);
+
+        PostPayload responseBody = response.as(PostPayload.class);
+        Assert.assertEquals(responseBody.getId(), Integer.valueOf(1));
+        Assert.assertEquals(responseBody.getTitle(), "Updated title");
+        Assert.assertEquals(responseBody.getBody(), "Updated body");
+    }
+
+    @Test
+    public void testDeletePost() {
+        Response response = PostService.deletePost(1);
+
+        Assert.assertEquals(response.statusCode(), 200);
+    }
 }

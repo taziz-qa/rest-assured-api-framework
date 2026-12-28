@@ -22,4 +22,18 @@ public class PostService {
                 .when()
                 .post("/posts");
     }
+    public static Response updatePost(int id, PostPayload payload) {
+        return given()
+                .spec(SpecBuilder.getRequestSpec())
+                .body(payload)
+                .when()
+                .put("/posts/" + id);
+    }
+
+    public static Response deletePost(int id) {
+        return given()
+                .spec(SpecBuilder.getRequestSpec())
+                .when()
+                .delete("/posts/" + id);
+    }
 }
