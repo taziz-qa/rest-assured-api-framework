@@ -8,7 +8,7 @@ The target API is [JSONPlaceholder](https://jsonplaceholder.typicode.com), a fre
 
 ## What it covers
 
-11 tests across two resources:
+18 tests across two resources:
 
 - **Full CRUD on posts**: GET, POST, PUT, DELETE
 - **Users**: get one user, get all users
