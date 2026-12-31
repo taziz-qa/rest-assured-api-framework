@@ -7,6 +7,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import com.tazizqa.api.base.BaseTest;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import org.testng.annotations.DataProvider;
 
 public class PostApiTests extends BaseTest {
 
@@ -76,5 +77,27 @@ public class PostApiTests extends BaseTest {
         Response response = PostService.deletePost(1);
 
         Assert.assertEquals(response.statusCode(), 200);
+    }
+    @DataProvider(name = "validPostIds")
+    public Object[][] validPostIds() {
+        return new Object[][] { {1}, {25}, {50}, {100} };
+    }
+
+    @Test(dataProvider = "validPostIds")
+    public void testGetPostByIdReturnsMatchingId(int id) {
+        Response response = PostService.getPost(id);
+
+        Assert.assertEquals(response.statusCode(), 200);
+        Assert.assertEquals(response.jsonPath().getInt("id"), id);
+    }
+
+    @DataProvider(name = "invalidPostIds")
+    public Object[][] invalidPostIds() {
+        return new Object[][] { {0}, {101}, {9999} };
+    }
+
+    @Test(dataProvider = "invalidPostIds")
+    public void testGetInvalidPostIdReturns404(int id) {
+        Assert.assertEquals(PostService.getPost(id).statusCode(), 404);
     }
 }
